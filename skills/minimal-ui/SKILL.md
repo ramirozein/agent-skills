@@ -2,6 +2,8 @@
 name: minimal-ui
 description: Design, implement, or review minimalist interfaces for desktop, mobile, tablet, web, and smartwatch. Use when simplifying a screen, adapting a flow to another device, or aligning visual hierarchy, components, and interaction states across platforms.
 license: MIT
+metadata:
+  version: "1.0.0"
 ---
 
 # Minimal UI

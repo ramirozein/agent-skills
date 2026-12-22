@@ -7,4 +7,12 @@ Self-contained skills for AI agents.
 
 To install a skill, copy its entire folder from `skills/` into your agent’s skills directory.
 
-[Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
+## Installation
+
+```
+npx skills add https://github.com/ramirozein/agent-skills.git
+```
+
+## References
+
+[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
