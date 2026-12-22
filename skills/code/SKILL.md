@@ -3,7 +3,7 @@ name: code
 description: Write, debug, refactor, or review readable code in any language. Use when implementing a feature, tracing a regression, choosing tests for a change, or simplifying responsibilities and dependencies with Clean Architecture, SOLID, and KISS.
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Code

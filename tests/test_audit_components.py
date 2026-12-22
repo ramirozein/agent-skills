@@ -44,6 +44,18 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(report.incomplete)
         self.assertEqual(report.skipped, {"scan limit reached": 1})
 
+    def test_shared_opt_out_respects_result_limit(self):
+        def sources():
+            yield Source(Path("build.sh"), "turbo run build\nnpx skills add demo")
+            yield Source(Path(".env"), "DO_NOT_TRACK=1")
+            self.fail("Expanding a shared opt-out must not advance the reader")
+
+        report = collect(sources(), (detection.inspect,), {}, max_results=3)
+        self.assertEqual(report.skipped, {"scan limit reached": 1})
+        self.assertEqual(len(report.findings), 3)
+        self.assertEqual(report.findings[-1]["kind"], "opt-out literal")
+        self.assertEqual(report.findings[-1]["opt_out"], "DO_NOT_TRACK=1")
+
     def test_request_window_is_local_to_each_file_and_preserves_request_line(self):
         sources = [
             Source(Path("a.py"), "user_id"),

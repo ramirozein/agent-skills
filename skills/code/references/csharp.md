@@ -4,6 +4,8 @@
 
 Check the target frameworks and any inherited language settings in the project and `Directory.Build.props`. A pinned SDK in `global.json` selects build tools. Check the actual target before adopting a runtime API. Keep existing public constructors and binding behavior when refactoring a library.
 
+Check runtime support separately from the minimum versions needed for a feature. For new projects, target a supported LTS or STS release unless consumer constraints require otherwise. In existing projects, keep the declared target and report an unsupported runtime as a finding.
+
 - Inject dependencies shared by an instance through its constructor. With C# 12 or later, a primary constructor keeps simple wiring visible. Use an explicit constructor when validation, initialization order, or compatibility warrants it. Captured primary constructor parameters are mutable. Use a `readonly` field if the reference must stay fixed.
 - Pass values that vary per call, such as a copy code or cancellation token, to the method. A Minimal API handler can also receive registered services as parameters. Keep service resolution out of business logic.
 - Follow the host's lifetime model. ASP.NET Core supplies a scope per request. A singleton background worker that needs scoped services should create and dispose a scope per unit of work. In a desktop app, identify who owns the scope before relying on its lifetime.
@@ -11,7 +13,7 @@ Check the target frameworks and any inherited language settings in the project a
 
 ## Check an active loan
 
-This example uses C# 12+ and .NET 8+ features. An active loan has a due date. A returned copy or one with no loan has none. The decision uses the branch's calendar date at the start of the query.
+The example requires C# 12 for primary constructors and .NET 8 APIs for `TimeProvider`. Support for .NET 8 and .NET 9 ended on November 10, 2026. An active loan has a due date. A returned copy or one with no loan has none. The decision uses the branch's calendar date at the start of the query.
 
 ```csharp
 #nullable enable

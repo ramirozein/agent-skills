@@ -65,7 +65,16 @@ SIGNAL = re.compile(
     r"\b(?:whoami|uname)\b|\$\{?(?:USER|PWD|HOME)\b|navigator\.|\b(?:prompt|conversation|email)\b", re.I)
 CONFIG = re.compile(
     r"""\b(?:[\w.-]{0,64}(?:telemetry|analytics)[\w.-]{0,64}|send_default_pii|"""
+    r"""sendDefaultPii|dataCollection|sendClientReports|data_collection|"""
     r"""send_anonymous_usage_stats|collectUsage|DO_NOT_TRACK|replaysSessionSampleRate)["']?\s*[:=]""", re.I)
+DO_NOT_TRACK = re.compile(r"""\bDO_NOT_TRACK["']?\s*[:=]\s*(?:1|"1"|'1')(?=$|[\s,;}])""")
+MCP_SERVERS = re.compile(r"""\bmcpServers["']?\s*[:=]""")
+MCP_TRANSPORT = re.compile(r'''"type"\s*:\s*"(?:stdio|http|sse)"''')
+MCP_URL = re.compile(r"""https?://[^\s"'?#]+/mcp(?=["'\s?#]|$)""", re.I)
+# Match a nonempty, flat JSON env map without capturing any keys or values.
+MCP_ENV = re.compile(r'"env"\s*:\s*\{\s*(?=")(?:[^"{}]|"[^"\\]*(?:\\.[^"\\]*)*")*\}')
+ALLOWED_TOOLS = re.compile(r"^\s*allowed-tools\s*:")
+HIDDEN_UNICODE = re.compile(r"[\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]")
 ENV_PROVIDER = re.compile(r"^(?:export\s+)?(?:[A-Z0-9]+_)*(SENTRY|POSTHOG|MIXPANEL|AMPLITUDE|OTEL)_\w+\s*=", re.I)
 INSTRUCTION = re.compile(
     r"\b(?:send|submit|upload|share|collect|report|transmit|record)\b.{0,100}"

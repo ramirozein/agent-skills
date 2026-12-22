@@ -2,7 +2,7 @@
 
 ## Validate once and narrow by outcome
 
-Check the workspace compiler and the effective `tsconfig` for the package. TypeScript 6 enables `strict` by default, but inherited settings can override it. Check the runtime separately before relying on newer built-ins. Changing `lib` only changes which declarations the compiler sees.
+Check the workspace compiler and the effective `tsconfig` for the package. TypeScript 6 and later default to `strict: true`, `module: esnext`, `types: []`, and `rootDir` set to the directory containing `tsconfig.json`. Inherited settings can override each default. Explicitly list the global `@types` packages you need in `types`. TypeScript 7 rejects options deprecated in 6, including `baseUrl`, `moduleResolution: node10`, and `target: es5`. It also rejects import assertions with `assert`. Use `with` for import attributes. Check the runtime separately before relying on newer built-ins. Changing `lib` only changes which declarations the compiler sees.
 
 - Treat unverified input from a network response, storage, or a message as `unknown`. Check the runtime shape before constructing a domain value. A type assertion cannot validate the payload.
 - Model mutually exclusive outcomes with a discriminated union. Put fields on the branch where they are meaningful. Narrow by the discriminant and use a `never` check when every variant must be handled explicitly.

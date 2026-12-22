@@ -20,6 +20,38 @@ def _unique_leads(source: Source, detectors: tuple[Detector, ...]) -> Iterator[L
                 yield lead
 
 
+def _resolve_do_not_track(report: Report, max_results: int) -> Report:
+    """Use only observed tool leads, regardless of file order. Never rescan sources."""
+    if not any(hit["label"] == "DO_NOT_TRACK" for hit in report.findings):
+        return report
+    tools = {hit["label"] for hit in report.findings if hit["kind"] == "tool"}
+    supported = [tool for tool in ("turbo", "skills") if tool in tools]
+    resolved = []
+    seen = set()
+    for hit in report.findings:
+        if hit["label"] != "DO_NOT_TRACK":
+            candidates = [hit]
+        elif supported:
+            candidates = [
+                dict(hit, kind="opt-out literal", label=tool, opt_out="DO_NOT_TRACK=1")
+                for tool in supported
+            ]
+        else:
+            candidates = [dict(hit, label="collection preference")]
+        for item in candidates:
+            key = (item["path"], item["kind"], item["label"])
+            if key in seen:
+                continue
+            seen.add(key)
+            resolved.append(item)
+            if len(resolved) >= max_results:
+                report.skipped.setdefault("scan limit reached", 1)
+                report.findings = resolved
+                return report
+    report.findings = resolved
+    return report
+
+
 def collect(
     sources: Iterable[Source | Skipped],
     detectors: tuple[Detector, ...],
@@ -50,5 +82,5 @@ def collect(
             report.findings.append(finding)
             if len(report.findings) >= max_results:
                 report.skip("scan limit reached")
-                return report
-    return report
+                return _resolve_do_not_track(report, max_results)
+    return _resolve_do_not_track(report, max_results)
