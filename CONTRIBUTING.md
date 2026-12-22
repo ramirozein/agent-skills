@@ -28,6 +28,17 @@ All contributions must comply with the following requirements.
 - Keep changes focused and avoid unrelated modifications.
 - Validate affected skills before submitting a pull request.
 
+## Local Validation
+
+From the repository root, run the test suite with Python 3:
+
+```sh
+python3 -I -S -m unittest discover -s tests -v
+```
+
+For documentation changes, check that relative links in the affected skills resolve and that each skill's
+`name` in `SKILL.md` matches its directory name.
+
 ## Review and Merge Policy
 
 Submit changes through a pull request with a brief description of their purpose and impact. Disclose any security or
