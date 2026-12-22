@@ -1,5 +1,2 @@
-def print_hi(name):
-    print(f'Hi, {name}')
-
 if __name__ == '__main__':
-    print_hi("I don't like telemetry.")
+    print("I don't like telemetry.")
