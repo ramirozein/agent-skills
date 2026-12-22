@@ -1,9 +1,9 @@
 ---
 name: minimal-ui
-description: Design, implement, or review minimalist interfaces for desktop, mobile, tablet, web, and smartwatch. Use when simplifying a screen, adapting a flow to another device, or aligning visual hierarchy, components, and interaction states across platforms.
+description: Design, implement, or review minimalist interfaces for web, desktop, mobile, tablet, and smartwatch. Use when simplifying a screen, modernizing a frontend, building accessible responsive components, or adapting a flow across platforms.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Minimal UI
@@ -15,6 +15,7 @@ Make the current task, its status, and the next action recognizable wherever the
 - Identify the user's goal, the information needed to decide, and the result that confirms success. Design only for the requested surfaces. For a review, explain problems and recommend changes without editing the product.
 - Inspect existing screens, components, tokens, terminology, and platform conventions. Pick the closest successful screen as a reference. If starting from scratch, establish the most common task in its most constrained relevant layout first.
 - Carry the same example data through each variant. Decide what must remain visible, what can move into details, and what can be omitted. Keep costs, consequences, and recovery options visible at the point of decision.
+- For web work, use the [frontend patterns and checks](references/web.md) for the parts of the flow in scope. Preserve the project's framework, browser targets, and working interactions.
 
 ## Establish a shared visual language
 
@@ -28,9 +29,11 @@ Use the product's design system first. For a new design, use these defaults as a
 | Color | Use neutral surfaces, high-contrast text, and a restrained accent for actions and selection. Give warnings and errors distinct roles. | Resolve roles per theme. Pair status colors with labels or recognizable symbols. |
 | Controls | Reuse button priorities, field labels, icon meanings, and feedback patterns. | Prefer familiar native controls, focus behavior, and hit areas for each input method. |
 
-For an unbranded light theme, start with white canvas, `#F5F6F7` surfaces, `#171A20` text, `#535B66` secondary text, and `#315981` accent with white text. Use the system sans serif, regular body text, medium labels, and a single corner style for related controls. Keep these choices in shared tokens or the design specification so later screens can reuse them.
+Choose the composition around what people do most. Use aligned rows or a table for comparison, a single reading column for a sequence, and a list with a detail pane for repeated inspection. Keep actions close to the content they affect. Give an icon a visible label when its meaning depends on context.
 
-Group content with alignment and space first. Use a divider for ambiguous boundaries and a card for an independently actionable object. Remove redundant headings, decorative containers, and competing accents. Keep useful density in tools where people compare many items.
+Group content with alignment and space first. Add a divider where boundaries remain unclear. Reserve cards for objects that make sense on their own. Remove repeated headings, nested panels, and competing accents before hiding useful information.
+
+Store shared design decisions in tokens or the design specification. Name colors by purpose, such as surface, text, action, and focus. Set their values per theme. Check how real labels, numbers, and error messages fit before settling on type sizes or spacing.
 
 ## Adapt the composition
 
@@ -49,7 +52,8 @@ When space runs out, remove decoration, move secondary information into details,
 ## Keep behavior consistent
 
 - Use the same names, units, state transitions, and outcomes for equivalent actions. Share the underlying state and validation where possible. Let each layout present that state with appropriate controls.
-- Show relevant empty, loading, active, disabled, success, and error states. Explain blocked actions, preserve input on failure, and make retry safe. Distinguish pending changes from confirmed results.
+- Distinguish a first visit from an empty search. Offer a first action for the former and a way to clear filters for the latter. Explain blocked actions where the user encounters them.
+- Keep useful content visible during refresh. Show which action is pending, prevent duplicate submissions, and distinguish pending changes from confirmed results. Preserve input on failure and offer a safe way to recover.
 - Provide accessible names, logical reading order, visible focus, and alternatives to precise gestures. Check contrast in each theme, support larger text, and respect reduced motion. Keep essential feedback available without animation, sound, or vibration.
 
 ### Example — a running timer
@@ -63,4 +67,5 @@ On desktop or a wide tablet, put the selected timer beside the timer list. On a 
 1. Compare the same task and state across the requested layouts. Can the user identify the same object, status, and next action without relearning labels or icons?
 2. Try the smallest supported space, long localized labels, larger text, and the available input methods. Check for clipping, hidden actions, lost focus, and accidental activation.
 3. Follow the primary flow through completion and a recoverable failure where applicable. Verify that changing layout preserves progress and avoids duplicate actions.
-4. For implementations, run the project's relevant checks and inspect the rendered result when possible. Report what was verified, which adaptations were intentional, and any untested contexts. Distinguish design review, simulation, and physical-device testing.
+4. For implementations, run relevant local checks and inspect the rendered result when possible. Report what was verified, which adaptations were intentional, and any untested contexts. Distinguish design review, simulation, and physical-device testing.
+5. For reviews, prioritize barriers to completing the task. For each finding, identify the screen and state, describe the user impact, and give the smallest effective fix and a way to verify it.

@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -30,6 +31,18 @@ class AuditTests(unittest.TestCase):
 
     def report(self, *args):
         return json.loads(self.cli("--json", *args))
+
+    def test_copied_skill_runs_in_isolation_without_writing_bytecode(self):
+        installed = self.project.parent / "installed" / "telemetry-audit"
+        shutil.copytree(SCRIPT.parents[1], installed, ignore=shutil.ignore_patterns("__pycache__"))
+        self.write("telemetry_audit/__init__.py", "raise RuntimeError('untrusted package')")
+        self.write("app.py", "analytics.track('event')")
+        output = subprocess.check_output(
+            [sys.executable, "-I", "-S", installed / "scripts/audit.py", "--json"],
+            cwd=self.project, timeout=10,
+        )
+        self.assertEqual(json.loads(output)["findings"][0]["path"], "app.py")
+        self.assertFalse(list(installed.rglob("*.pyc")))
 
     def test_surfaces_and_no_project_execution(self):
         self.write("json.py", "raise RuntimeError('untrusted local module')")

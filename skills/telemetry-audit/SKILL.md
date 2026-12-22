@@ -3,7 +3,7 @@ name: telemetry-audit
 description: Audit a local project for optional telemetry, analytics, tracking, session replay, and diagnostic data collection in agent skills, tools, dependencies, and application modules. Use to show what may be collected and where it goes, review consent, or disable selected collectors and verify the change.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Telemetry audit
@@ -19,7 +19,7 @@ Start with a read-only inventory. Report findings in the user's language. An aud
 
 ## Locate candidates
 
-Run [the scanner](scripts/audit.py) from a trusted directory with Python 3.10+ and the standard library. Substitute the real paths, quoting each as a separate argument.
+Run [the scanner](scripts/audit.py) from a trusted directory with Python 3.10+ and the standard library. Keep the sibling `telemetry_audit/` package beside `audit.py` when copying the skill. Substitute the real paths, quoting each as a separate argument.
 
 ```sh
 python3 -I -S /trusted/telemetry-audit/scripts/audit.py /project --json
