@@ -2,6 +2,7 @@
 
 Self-contained skills for AI agents.
 
+- [Code](skills/code/SKILL.md) helps write, refactor and review readable, maintainable code.
 - [Minimal UI](skills/minimal-ui/SKILL.md) designs consistent, minimalist interfaces across devices.
 - [Telemetry Audit](skills/telemetry-audit/SKILL.md) finds optional data collection and helps you disable it selectively.
 
