@@ -1,0 +1,10 @@
+# Agent Skills
+
+Self-contained skills for AI agents.
+
+- [Minimal UI](skills/minimal-ui/SKILL.md) designs consistent, minimalist interfaces across devices.
+- [Telemetry Audit](skills/telemetry-audit/SKILL.md) finds optional data collection and helps you disable it selectively.
+
+To install a skill, copy its entire folder from `skills/` into your agent’s skills directory.
+
+[Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
