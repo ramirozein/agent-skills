@@ -28,8 +28,7 @@ public interface IActiveLoanReader
 
 public sealed class LoanQueries(IActiveLoanReader reader, TimeProvider clock)
 {
-    public async Task<bool> IsOverdueAsync(
-        string copyCode, TimeZoneInfo branchZone, CancellationToken cancellationToken)
+    public async Task<bool> IsOverdueAsync(string copyCode, TimeZoneInfo branchZone, CancellationToken cancellationToken)
     {
         var localNow = TimeZoneInfo.ConvertTime(clock.GetUtcNow(), branchZone);
         var today = DateOnly.FromDateTime(localNow.DateTime);
