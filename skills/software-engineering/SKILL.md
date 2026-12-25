@@ -1,9 +1,9 @@
 ---
 name: software-engineering
-description: Discover business processes, stakeholders, roles, responsibilities, policies and permissions. Create value chains, RACI matrices, software diagrams and executable Python or Prolog validations. Use to explain a system, verify behavior against policy, implement policy-driven features such as login, or compare passwordless authentication options.
+description: Discover business processes, stakeholders, roles, responsibilities, policies and permissions. Create value chains, RACI matrices, software diagrams, AWS, Azure and Google Cloud architecture views, and executable Python or Prolog validations. Use to explain a system, model a cloud or hybrid architecture, verify behavior against policy, implement policy-driven features such as login, or compare passwordless authentication options.
 license: MIT
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Software engineering
@@ -17,6 +17,7 @@ Start from the user's question. Deliver a list when they ask for a list, an expl
 | Describe a business or module, list roles, discover relationships, policies or permissions | [Build the domain record](references/discovery.md). Return the known subset immediately and clarify consequential gaps. |
 | Identify value, handoffs or accountability | [Value chain and RACI](references/discovery.md). Use the [diagram formats](references/diagrams.md) for visual output. |
 | Explain an actual code path, design a workflow or draw a system | [Choose a notation and render the diagram](references/diagrams.md). A diagram alone requires no verifier or policy files. |
+| Model where workloads run on AWS, Azure, Google Cloud or on-premises | [Cloud and hybrid architectures](references/cloud.md). Render the view with the [diagram formats](references/diagrams.md). |
 | Turn requirements into repeatable checks or audit an implementation | [Build and run validations](references/verification.md). Distinguish model coverage, implementation evidence and gaps. |
 | Recommend authentication options, verify access policy or implement sign-in | [Authentication and access](references/authentication.md). Follow the user's selected scope and the project's existing stack. |
 

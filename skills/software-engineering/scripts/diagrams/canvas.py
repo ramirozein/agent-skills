@@ -23,6 +23,7 @@ TYPES = {
     "comparison": "COMPARISON", "component": "UML  /  COMPONENT", "deployment": "UML  /  DEPLOYMENT",
     "use-case": "UML  /  USE CASE",
     "value-chain": "VALUE CHAIN", "raci": "RESPONSIBILITY MATRIX  /  RACI",
+    "cloud": "CLOUD ARCHITECTURE",
 }
 
 

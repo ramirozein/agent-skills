@@ -28,6 +28,7 @@ For a localized view, use the optional top-level `display` object. Set `caption`
 | What data is stored and how is it related? | `erd` | Entities, fields, keys and Crow's Foot cardinalities |
 | Which units depend on others? | `component` | Software components and directed dependencies |
 | Where does the software run? | `deployment` | Execution nodes, deployed artifacts and communication paths |
+| Where do workloads run across clouds or sites? | `cloud` | Provider boundaries, nested scopes, resources and traffic or private links |
 | Who uses the system and for what goals? | `use-case` | Roles outside the system boundary, use cases inside |
 | What activities deliver value? | `value-chain` | Primary stages, support activities and recipient outcome |
 | Who does, owns, advises on or receives the work? | `raci` | Confirmed assignments and explicit unknowns |
@@ -65,6 +66,10 @@ Use up to 32 nodes, 48 edges and positions from 0 through 31. Include a `label` 
 - `component` draws rectangles marked as components. Each dependency goes from dependent to supplier. Label the interface if known. Keep runtime message order in a separate sequence diagram.
 - `deployment` accepts optional node `kind` of `node`, `device` or `executionEnvironment`, and optional `artifacts` as a list of deployed names. Connect nodes with solid communication paths. Omit sensitive hostnames and addresses.
 - `use-case` also requires a top-level `system` name. Put nodes of kind `actor` in column zero and `case` in positive columns. Use verb phrases for goals. Edges accept only `from`, `to` and optional `kind`. Default associations connect actors with goals. `include` points from a base goal to required reusable behavior. `extend` points from optional behavior to the extended goal.
+
+## Cloud views
+
+Use `cloud` for AWS, Azure, Google Cloud and hybrid or multi-cloud architecture. Nest groups and resources instead of placing every item on one shared grid. Follow the [cloud guide](cloud.md) for provider boundaries, resource kinds and traffic or private links.
 
 ## Business views
 

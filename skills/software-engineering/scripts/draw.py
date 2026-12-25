@@ -9,7 +9,7 @@ from tempfile import NamedTemporaryFile
 sys.dont_write_bytecode = True
 sys.path.append(str(Path(__file__).resolve().parent))
 try:
-    from diagrams import architecture, business, comparison, flow, relations, sequence
+    from diagrams import architecture, business, cloud, comparison, flow, relations, sequence
     from diagrams.canvas import Canvas, fields, label, require, width
 finally:
     sys.path.pop()
@@ -18,7 +18,7 @@ RENDERERS = {
     "activity": flow, "state": flow, "flowchart": flow, "sequence": sequence,
     "class": relations, "erd": relations, "comparison": comparison,
     "component": architecture, "deployment": architecture, "use-case": architecture,
-    "value-chain": business, "raci": business,
+    "value-chain": business, "raci": business, "cloud": cloud,
 }
 
 
