@@ -3,7 +3,7 @@ name: software-engineering
 description: Discover business processes, stakeholders, roles, responsibilities, policies and permissions. Create value chains, RACI matrices, software diagrams and executable Python or Prolog validations. Use to explain a system, verify behavior against policy, implement policy-driven features such as login, or compare passwordless authentication options.
 license: MIT
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
 ---
 
 # Software engineering

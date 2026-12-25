@@ -2,8 +2,9 @@
 name: telemetry-audit
 description: Audit a local project for optional telemetry, analytics, tracking, session replay, and diagnostic data collection in agent skills, tools, dependencies, and application modules. Use to show what may be collected and where it goes, review consent, or disable selected collectors and verify the change.
 license: MIT
+icon: shield
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Telemetry audit
