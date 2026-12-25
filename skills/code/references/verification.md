@@ -31,6 +31,7 @@ Fix the earliest step that violates the contract. If the failure cannot be repro
 | The query drops a filter or multiplies rows | Local integration test using the project's storage adapter | The aggregate is one. Adding a second related row for A leaves it at one. |
 | A producer changes the shape of a renewal response | Contract test using a representative serialized response and the [TypeScript decoder](typescript.md) | A refusal retains its reason. A malformed success fails validation. |
 | Cancellation looks like a missing loan | Exercise the [C# query](csharp.md) with a canceled read | Cancellation reaches the caller. A completed read with no active loan returns false. |
+| A caller concatenates a filter into SQL | Call a [SQL procedure](sql.md) with a bound text value that contains quotes | The input is treated as data. The statement shape stays the same. |
 | A renewal succeeds but the dashboard stays stale | Exercise the flow through the existing application entry points | Renew A past April 10, reload the dashboard, and expect zero overdue loans. |
 
 Keep the component responsible for the suspected mistake in the test. A stub returning a prepared count cannot catch a join error. If the real boundary is unavailable, state which part the substitute leaves unchecked.

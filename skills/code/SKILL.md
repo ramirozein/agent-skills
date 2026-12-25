@@ -4,7 +4,7 @@ description: Write, debug, refactor, or review readable code in any language. Us
 license: MIT
 icon: code
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Code
@@ -31,6 +31,7 @@ Check the project's build settings, runtime targets, and supported versions befo
 | [TypeScript](references/typescript.md) | Runtime validation and discriminated unions | Decode a renewal response |
 | [C++](references/cpp.md) | Ownership, views, and typed errors | Retain a scanned copy code |
 | [Python](references/python.md) | Explicit inputs, iterables, and time | Count overdue loans |
+| [SQL](references/sql.md) | Procedures, triggers, and set-based queries | Count overdue loans without ad-hoc SQL |
 
 ## Make the code read in execution order
 
