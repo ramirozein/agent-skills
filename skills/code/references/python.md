@@ -44,9 +44,7 @@ from collections.abc import Iterator
 from itertools import batched
 
 
-def reminder_batches(
-    loans: Iterable[Loan], *, today: date, size: int
-) -> Iterator[tuple[Loan, ...]]:
+def reminder_batches(loans: Iterable[Loan], *, today: date, size: int)-> Iterator[tuple[Loan, ...]]:
     overdue = (loan for loan in loans if is_overdue(loan, today=today))
     return batched(overdue, size)
 ```
